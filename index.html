@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoHome SG — Co-Living Rooms for Rent in Singapore</title>
+  <meta name="description" content="Find fully furnished co-living rooms for rent in Singapore. Flexible leases, all-inclusive utilities, prime locations near MRT. Explore rooms in Geylang, Katong & more.">
+  <meta property="og:title" content="CoHome SG — Co-Living Rooms for Rent in Singapore">
+  <meta property="og:description" content="Fully furnished co-living spaces in Singapore. All-inclusive rent, flexible leases, vibrant community.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<!-- ── NAVBAR (injected by JS) ── -->
+
+<!-- ══════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80')">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1600&q=80')">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80')">
+      <div class="hero-overlay"></div>
+    </div>
+  </div>
+
+  <div class="hero-content container">
+    <div class="hero-eyebrow">
+      <span class="material-icons">home</span>
+      Singapore Co-Living
+    </div>
+    <div class="hero-slide-texts" id="heroTexts">
+      <h1 class="hero-text active">More than a room.<br><em>Welcome to a lifestyle.</em></h1>
+      <h1 class="hero-text">Say hello to co-living<br><em>that feels like home.</em></h1>
+      <h1 class="hero-text">Fully furnished.<br><em>Just bring your luggage.</em></h1>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="hero-search" id="heroSearch">
+      <div class="hero-search-inner">
+        <div class="search-field">
+          <span class="material-icons">place</span>
+          <select id="searchLocation" aria-label="Select location">
+            <option value="">All Locations</option>
+            <option value="D14">D14 — Geylang</option>
+            <option value="D15">D15 — Katong</option>
+            <option value="D21">D21 — Upper Bukit Timah</option>
+            <option value="D16">D16 — Upper East Coast</option>
+            <option value="D28">D28 — Yio Chu Kang</option>
+            <option value="D26">D26 — Upper Thomson</option>
+          </select>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <span class="material-icons">king_bed</span>
+          <select id="searchRoomType" aria-label="Select room type">
+            <option value="">All Room Types</option>
+            <option value="Master Room">Master Room</option>
+            <option value="Premium Large Room">Premium Large Room</option>
+            <option value="Premium Single Room">Premium Single Room</option>
+            <option value="Single Room">Single Room</option>
+            <option value="Econ Single Room">Econ Single Room</option>
+            <option value="Twin Sharing Room">Twin Sharing Room</option>
+          </select>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <span class="material-icons">payments</span>
+          <select id="searchBudget" aria-label="Select budget">
+            <option value="">Any Budget</option>
+            <option value="1000">Under S$1,000</option>
+            <option value="1500">Under S$1,500</option>
+            <option value="2000">Under S$2,000</option>
+            <option value="9999">S$2,000+</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="doSearch()" aria-label="Search rooms">
+          <span class="material-icons">search</span>
+          <span>Search</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero-scroll">
+    <div class="hero-scroll-arrow">
+      <span class="material-icons">keyboard_arrow_down</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     POPULAR LOCATIONS
+══════════════════════════════════════ -->
+<section class="section locations-section" id="locations">
+  <div class="container">
+    <h1 class="section-title">Popular Co-Living Locations in Singapore</h1>
+    <p class="section-sub">Our handpicked properties across Singapore's most sought-after neighbourhoods</p>
+
+    <!-- Tabs -->
+    <div class="location-tabs" id="locationTabs" role="tablist" aria-label="Property locations">
+      <!-- Injected by JS -->
+      <div class="tab-skeleton skeleton"></div>
+      <div class="tab-skeleton skeleton"></div>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="location-panels" id="locationPanels">
+      <!-- Injected by JS -->
+      <div class="panel-skeleton">
+        <div class="skeleton" style="height:400px;border-radius:12px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+<section class="section how-section" id="howItWorks">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-number">01</div>
+        <div class="how-icon"><span class="material-icons">search</span></div>
+        <h3>Find Your Room</h3>
+        <p>Find rooms that match your budget, location, and lifestyle with our easy search tools.</p>
+      </div>
+      <div class="how-connector"></div>
+      <div class="how-step">
+        <div class="how-number">02</div>
+        <div class="how-icon"><span class="material-icons">calendar_today</span></div>
+        <h3>Book Online</h3>
+        <p>Contact us for in-person tours before you commit — no pressure, just clarity.</p>
+      </div>
+      <div class="how-connector"></div>
+      <div class="how-step">
+        <div class="how-number">03</div>
+        <div class="how-icon"><span class="material-icons">home</span></div>
+        <h3>Move In</h3>
+        <p>Sign your lease and start enjoying your co-living space with everything you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════ -->
+<section class="section perks-section" id="whyUs">
+  <div class="container">
+    <h2 class="section-title">Why Choose Our Co-Living Spaces</h2>
+    <div class="perks-grid">
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">electric_bolt</span></div>
+        <h4>All-Inclusive Rent</h4>
+        <p>Includes utilities (capped at $60/common room, $80/MBR). No surprise bills.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">calendar_month</span></div>
+        <h4>Flexible Leases</h4>
+        <p>Choose from short-term or long-term stays depending on your plans.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">chair</span></div>
+        <h4>Fully Furnished</h4>
+        <p>Every room comes with essentials — bed, desk, wardrobe, and more.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">build</span></div>
+        <h4>Maintenance</h4>
+        <p>Regular aircon servicing and general area cleaning included in your rent.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">train</span></div>
+        <h4>Prime Locations</h4>
+        <p>Live close to MRT stations, dining spots, and workplaces across Singapore.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">receipt_long</span></div>
+        <h4>Transparent Pricing</h4>
+        <p>No hidden fees or surprises — just a fixed monthly rent you can plan around.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">fitness_center</span></div>
+        <h4>Lifestyle Amenities</h4>
+        <p>Shared kitchens and fitness areas depending on the property you choose.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">security</span></div>
+        <h4>Safe &amp; Secure</h4>
+        <p>Access-controlled buildings, CCTV, and trusted management you can rely on.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">groups</span></div>
+        <h4>Community</h4>
+        <p>Meet like-minded professionals, students, and expats in a welcoming environment.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon"><span class="material-icons">support_agent</span></div>
+        <h4>Customer Support</h4>
+        <p>Dedicated customer service for quick responses whenever you need help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     WHO IS CO-LIVING FOR
+══════════════════════════════════════ -->
+<section class="section audience-section" id="whoIsItFor">
+  <div class="container">
+    <h2 class="section-title">Who Is Co-Living For?</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-img">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=80" alt="Students and Interns">
+        </div>
+        <div class="audience-body">
+          <div class="audience-icon"><span class="material-icons">school</span></div>
+          <h3>Students &amp; Interns</h3>
+          <p>Affordable, flexible, and social student accommodation near top universities and internship hubs. Focus on your studies and build a network that lasts.</p>
+          <a href="/room" class="btn btn-outline" style="margin-top:20px;">Explore Rooms</a>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-img">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=80" alt="Digital Nomads and Expats">
+        </div>
+        <div class="audience-body">
+          <div class="audience-icon"><span class="material-icons">flight_takeoff</span></div>
+          <h3>Digital Nomads &amp; Expats</h3>
+          <p>Enjoy the freedom of flexible leases and a supportive network in one of Asia's most dynamic cities. Singapore has never felt more like home.</p>
+          <a href="/room" class="btn btn-outline" style="margin-top:20px;">Explore Rooms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="container">
+    <h2 class="section-title" style="color:var(--white);">Testimonials From Our Residents</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.65);">Real stories from people who call CoHome their home</p>
+    <div class="testimonial-carousel-wrapper">
+      <div class="testimonial-carousel" id="testimonialCarousel">
+        <!-- Injected by JS -->
+      </div>
+      <button class="testimonial-nav prev" id="testPrev" onclick="shiftTestimonials(-1)" aria-label="Previous testimonial">
+        <span class="material-icons">chevron_left</span>
+      </button>
+      <button class="testimonial-nav next" id="testNext" onclick="shiftTestimonials(1)" aria-label="Next testimonial">
+        <span class="material-icons">chevron_right</span>
+      </button>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CTA SECTION
+══════════════════════════════════════ -->
+<section class="cta-section" id="ctaSection">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-badge">
+        <span class="material-icons">home</span> CoHome SG
+      </div>
+      <h2 class="cta-heading">Ready to find your new home?</h2>
+      <p class="cta-sub">Browse our curated selection of fully furnished co-living rooms across Singapore's most vibrant neighbourhoods.</p>
+      <div class="cta-actions">
+        <a href="/room" class="btn btn-primary" style="font-size:1.05rem;padding:16px 40px;">
+          <span class="material-icons">search</span> Browse All Rooms
+        </a>
+        <a href="https://wa.me/6588093036" class="btn btn-whatsapp" style="font-size:1.05rem;padding:16px 40px;" target="_blank" rel="noopener">
+          <span class="material-icons">chat</span> WhatsApp Us
+        </a>
+      </div>
+      <p class="cta-note">No commitment needed · Free viewing available</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER (injected by JS) ── -->
+
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

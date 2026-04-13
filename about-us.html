@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — CoHome SG</title>
+  <meta name="description" content="Learn about CoHome SG — Singapore's trusted co-living operator. Our mission, vision, team, and commitment to creating a home away from home.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/static-pages.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<div class="page-hero page-hero-about">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="page-breadcrumb">
+        <a href="/index.html">Home</a>
+        <span class="material-icons">chevron_right</span>
+        <span>About Us</span>
+      </div>
+      <h1>More Than a Room.<br>A Community.</h1>
+      <p>We are CoHome SG — built on the belief that where you live shapes who you become.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Mission -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="about-mission">
+      <div class="about-mission-img">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="CoHome SG community">
+      </div>
+      <div class="about-mission-text">
+        <div class="gold-divider"></div>
+        <h2>Our Mission</h2>
+        <p>At CoHome SG, we believe that finding great accommodation in Singapore should not be stressful, expensive, or lonely. Our mission is to provide premium co-living spaces that are truly all-inclusive, community-driven, and accessible to everyone — from fresh graduates to seasoned expats.</p>
+        <p style="margin-top:16px;">We combine thoughtfully designed rooms with transparent pricing and genuine care for our residents' wellbeing. When you live with us, you are not just renting a room — you are joining a family.</p>
+        <div style="margin-top:28px;display:flex;gap:32px;flex-wrap:wrap;">
+          <div class="stat-block">
+            <div class="stat-num">300+</div>
+            <div class="stat-label">Happy Residents</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Properties</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Districts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <h2 class="section-title">Our Core Values</h2>
+    <div class="content-grid-3">
+      <div class="content-card">
+        <div class="content-card-icon"><span class="material-icons">favorite</span></div>
+        <h3>People First</h3>
+        <p>Every decision we make starts with asking — how does this serve our residents? People, not profit, are our north star.</p>
+      </div>
+      <div class="content-card">
+        <div class="content-card-icon"><span class="material-icons">handshake</span></div>
+        <h3>Transparency</h3>
+        <p>No hidden fees. No surprises. We believe in honest communication and clear agreements from day one.</p>
+      </div>
+      <div class="content-card">
+        <div class="content-card-icon"><span class="material-icons">groups</span></div>
+        <h3>Community</h3>
+        <p>Co-living is about more than sharing spaces — it's about building connections that enrich your Singapore experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon"><span class="material-icons">phone</span></div>
+        <h4>Call / WhatsApp</h4>
+        <a href="tel:+6588093036">+65 8809 3036</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><span class="material-icons">email</span></div>
+        <h4>Email Us</h4>
+        <a href="mailto:hello@cohomesg.com">hello@cohomesg.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><span class="material-icons">facebook</span></div>
+        <h4>Facebook</h4>
+        <a href="https://www.facebook.com/cohome.sg" target="_blank" rel="noopener">cohome.sg</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><span class="material-icons">photo_camera</span></div>
+        <h4>Instagram</h4>
+        <a href="https://www.instagram.com/cohomesg/" target="_blank" rel="noopener">@cohomesg</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    renderNavbar('/about-us.html');
+    renderFooter();
+  });
+</script>
+</body>
+</html>

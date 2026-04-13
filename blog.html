@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Co-Living Tips &amp; Singapore Guides | CoHome SG</title>
+  <meta name="description" content="Read the CoHome SG blog for co-living tips, Singapore neighbourhood guides, rental advice, and expat lifestyle content.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/static-pages.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<div class="page-hero page-hero-blog">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="page-breadcrumb">
+        <a href="/index.html">Home</a>
+        <span class="material-icons">chevron_right</span>
+        <span>Blog</span>
+      </div>
+      <h1>Co-Living Insights &amp; Singapore Guides</h1>
+      <p>Tips, guides, and stories for Singapore's co-living community.</p>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="blog-grid" id="blogGrid">
+      <!-- Skeleton loaders -->
+      <div class="blog-card-skeleton"><div class="skeleton" style="height:220px;"></div><div style="padding:20px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:14px;width:40%;"></div><div class="skeleton" style="height:22px;width:90%;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+      <div class="blog-card-skeleton"><div class="skeleton" style="height:220px;"></div><div style="padding:20px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:14px;width:40%;"></div><div class="skeleton" style="height:22px;width:90%;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+      <div class="blog-card-skeleton"><div class="skeleton" style="height:220px;"></div><div style="padding:20px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:14px;width:40%;"></div><div class="skeleton" style="height:22px;width:90%;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+    </div>
+    <div id="blogEmpty" style="display:none;text-align:center;padding:80px 0;">
+      <span class="material-icons" style="font-size:3rem;color:var(--mid-grey);">article</span>
+      <p style="color:var(--text-muted);margin-top:12px;">No articles yet. Check back soon!</p>
+    </div>
+  </div>
+</section>
+
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  renderNavbar('/blog.html');
+  document.getElementById('mainNav').classList.add('scrolled');
+  renderFooter();
+
+  const { data: articles, error } = await supabaseClient
+    .from('blog_articles')
+    .select('*')
+    .eq('published', true)
+    .order('published_at', { ascending: false });
+
+  const grid = document.getElementById('blogGrid');
+  const empty = document.getElementById('blogEmpty');
+  grid.innerHTML = '';
+
+  if (error || !articles || articles.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+
+  articles.forEach(article => {
+    const date = article.published_at
+      ? new Date(article.published_at).toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '';
+
+    const card = document.createElement('article');
+    card.className = 'blog-card';
+    card.innerHTML = `
+      <a href="/blog/${article.slug}" class="blog-card-img-wrap">
+        <img src="${article.cover_image || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600'}" alt="${article.title}" loading="lazy">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="blog-author"><span class="material-icons">person</span>${article.author || 'CoHome SG'}</span>
+          <span class="blog-date"><span class="material-icons">calendar_today</span>${date}</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="/blog/${article.slug}">${article.title}</a>
+        </h3>
+        <p class="blog-card-excerpt">${article.excerpt || ''}</p>
+        <a href="/blog/${article.slug}" class="blog-read-more">
+          Read More <span class="material-icons">arrow_forward</span>
+        </a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+});
+</script>
+</body>
+</html>

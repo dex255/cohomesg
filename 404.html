@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — CoHome SG</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    body { background: var(--primary); }
+    .not-found {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      flex-direction: column;
+      gap: 0;
+    }
+    .not-found-num {
+      font-family: 'Abhaya Libre', serif;
+      font-size: clamp(8rem, 20vw, 16rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #c8a96e 0%, #e8d5a3 50%, #c8a96e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.9;
+    }
+    .not-found h2 { font-family: 'Abhaya Libre', serif; color: white; font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 16px; }
+    .not-found p { color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 400px; margin-bottom: 36px; }
+    .not-found-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div class="not-found">
+  <div class="not-found-num">404</div>
+  <h2>Page Not Found</h2>
+  <p>The page you're looking for doesn't exist or may have been moved. Let's get you back on track.</p>
+  <div class="not-found-actions">
+    <a href="/index.html" class="btn btn-primary"><span class="material-icons">home</span> Go Home</a>
+    <a href="/room" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.4);"><span class="material-icons">search</span> Find a Room</a>
+  </div>
+</div>
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => { renderNavbar(''); renderFooter(); });</script>
+</body>
+</html>

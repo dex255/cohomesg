@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Room — Best Coliving Spaces in Singapore | CoHome SG</title>
+  <meta name="description" content="Search and filter the best co-living rooms for rent in Singapore. Master bedrooms, single rooms, premium rooms across Geylang, Katong, and more.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/room-list.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<!-- ── NAVBAR (injected) ── -->
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="page-breadcrumb">
+        <a href="/index.html">Home</a>
+        <span class="material-icons">chevron_right</span>
+        <span>Find a Room</span>
+      </div>
+      <h1>Best Coliving Spaces &amp; Room Rentals in Singapore</h1>
+      <p>Explore our fully furnished, all-inclusive co-living rooms across Singapore's most vibrant neighbourhoods.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main Content ── -->
+<main class="room-list-main">
+  <div class="container">
+    <div class="room-list-layout">
+
+      <!-- ── Left: Filters ── -->
+      <aside class="filters-panel" id="filtersPanel">
+        <div class="filters-header">
+          <h3><span class="material-icons">tune</span> Filter Rooms</h3>
+          <button class="filters-reset" onclick="resetFilters()">Reset All</button>
+        </div>
+
+        <!-- Location -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Location</h4>
+          <div class="filter-options" id="filterLocation">
+            <label class="filter-option active"><input type="radio" name="location" value=""> All</label>
+            <label class="filter-option"><input type="radio" name="location" value="D14"> D14 Geylang</label>
+            <label class="filter-option"><input type="radio" name="location" value="D15"> D15 Katong</label>
+            <label class="filter-option"><input type="radio" name="location" value="D21"> D21 Upper Bukit Timah</label>
+            <label class="filter-option"><input type="radio" name="location" value="D16"> D16 Upper East Coast</label>
+            <label class="filter-option"><input type="radio" name="location" value="D28"> D28 Yio Chu Kang</label>
+            <label class="filter-option"><input type="radio" name="location" value="D26"> D26 Upper Thomson</label>
+          </div>
+        </div>
+
+        <!-- Property Type -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Property Type</h4>
+          <div class="filter-options" id="filterType">
+            <label class="filter-option active"><input type="radio" name="propType" value=""> All</label>
+            <label class="filter-option"><input type="radio" name="propType" value="Condominium"> Condominium</label>
+            <label class="filter-option"><input type="radio" name="propType" value="Shophouse"> Shophouse</label>
+          </div>
+        </div>
+
+        <!-- Room Type -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Room Type</h4>
+          <div class="filter-options" id="filterRoomType">
+            <label class="filter-option active"><input type="radio" name="roomType" value=""> All</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Econ Single Room"> Econ Single Room</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Master Room"> Master Room</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Premium Large Room"> Premium Large Room</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Premium Single Room"> Premium Single Room</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Single Room"> Single Room</label>
+            <label class="filter-option"><input type="radio" name="roomType" value="Twin Sharing Room"> Twin Sharing Room</label>
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Price Range</h4>
+          <div class="price-range-wrapper">
+            <div class="price-labels">
+              <span id="priceMin">S$500</span>
+              <span id="priceMax">S$3,000</span>
+            </div>
+            <div class="range-track">
+              <div class="range-fill" id="rangeFill"></div>
+              <input type="range" id="priceMinSlider" min="500" max="3000" step="50" value="500" class="range-slider">
+              <input type="range" id="priceMaxSlider" min="500" max="3000" step="50" value="3000" class="range-slider">
+            </div>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="filter-group">
+          <h4 class="filter-group-title">Availability</h4>
+          <div class="filter-options">
+            <label class="filter-option active"><input type="radio" name="status" value=""> All</label>
+            <label class="filter-option"><input type="radio" name="status" value="available"> Available</label>
+            <label class="filter-option"><input type="radio" name="status" value="occupied"> Occupied</label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="applyFilters()">
+          <span class="material-icons">search</span> Apply Filters
+        </button>
+      </aside>
+
+      <!-- ── Right: Results ── -->
+      <section class="rooms-results" id="roomsResults">
+        <!-- Sort bar -->
+        <div class="results-bar">
+          <div class="results-count" id="resultsCount">Loading rooms…</div>
+          <div class="results-sort">
+            <label for="sortBy">Sort by:</label>
+            <select id="sortBy" onchange="applyFilters()">
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mobile filter toggle -->
+        <button class="mobile-filter-btn" onclick="toggleMobileFilter()" id="mobileFilterBtn">
+          <span class="material-icons">tune</span> Filters
+        </button>
+
+        <!-- Grid -->
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- Skeletons -->
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+          <div class="room-card-skeleton"><div class="skeleton" style="height:200px;width:100%;"></div><div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:24px;width:40%;"></div><div class="skeleton" style="height:14px;width:80%;"></div></div></div>
+        </div>
+
+        <!-- No results -->
+        <div class="no-results" id="noResults" style="display:none;">
+          <span class="material-icons">search_off</span>
+          <h3>No rooms found</h3>
+          <p>Try adjusting your filters to see more results.</p>
+          <button class="btn btn-outline" onclick="resetFilters()">Clear Filters</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Filter Drawer -->
+<div class="filter-drawer-overlay" id="filterDrawerOverlay" onclick="toggleMobileFilter()"></div>
+<aside class="filter-drawer" id="filterDrawer">
+  <div class="filter-drawer-header">
+    <h3>Filters</h3>
+    <button onclick="toggleMobileFilter()" aria-label="Close filters">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+  <div id="filterDrawerContent"></div>
+</aside>
+
+<!-- ── FOOTER (injected) ── -->
+
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/room-list.js"></script>
+</body>
+</html>

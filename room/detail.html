@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Room Details — CoHome SG</title>
+  <meta name="description" id="pageDesc" content="View room details, amenities, and pricing for this CoHome SG co-living room in Singapore.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/room-detail.css">
+  <link rel="icon" type="image/png" href="/cohome-logo.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<!-- ── NAVBAR (injected) ── -->
+
+<!-- Main Loading State -->
+<div id="roomDetailLoading" class="room-detail-loading">
+  <div class="loading-spinner"></div>
+  <p>Loading room details…</p>
+</div>
+
+<!-- Main Content (hidden until loaded) -->
+<div id="roomDetailContent" style="display:none;">
+
+  <!-- Image Carousel -->
+  <div class="room-gallery" id="roomGallery">
+    <div class="gallery-slider" id="gallerySlider">
+      <!-- Images injected by JS -->
+    </div>
+    <!-- Arrows -->
+    <button class="gallery-nav prev" onclick="shiftGallery(-1)" aria-label="Previous image">
+      <span class="material-icons">chevron_left</span>
+    </button>
+    <button class="gallery-nav next" onclick="shiftGallery(1)" aria-label="Next image">
+      <span class="material-icons">chevron_right</span>
+    </button>
+    <!-- Thumbnails -->
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
+    <!-- Counter -->
+    <div class="gallery-counter" id="galleryCounter">1 / 1</div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="room-detail-body container">
+    <div class="room-detail-breadcrumb">
+      <a href="/index.html">Home</a>
+      <span class="material-icons">chevron_right</span>
+      <a href="/room">Find a Room</a>
+      <span class="material-icons">chevron_right</span>
+      <span id="breadcrumbRoom">Room</span>
+    </div>
+
+    <div class="room-detail-layout">
+
+      <!-- ── LEFT: Details ── -->
+      <div class="room-detail-left">
+
+        <!-- Room Details -->
+        <div class="detail-card" id="roomDetailsCard">
+          <h2 class="detail-card-title">
+            <span class="material-icons">king_bed</span> Room Details
+          </h2>
+          <div class="detail-items" id="roomDetailsItems">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Property Amenities -->
+        <div class="detail-card" id="amenitiesCard">
+          <h2 class="detail-card-title">
+            <span class="material-icons">apartment</span> Property Amenities
+          </h2>
+          <div class="amenities-grid" id="amenitiesGrid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Rent Details -->
+        <div class="detail-card" id="rentCard">
+          <h2 class="detail-card-title">
+            <span class="material-icons">receipt_long</span> Rent Details
+          </h2>
+          <div class="rent-details" id="rentDetails">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Location Map -->
+        <div class="detail-card" id="mapCard">
+          <h2 class="detail-card-title">
+            <span class="material-icons">location_on</span> Location
+          </h2>
+          <div class="map-wrapper" id="mapWrapper">
+            <!-- Injected by JS -->
+          </div>
+          <p class="map-address" id="mapAddress"></p>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT: Sticky Booking Card ── -->
+      <div class="room-detail-right">
+        <div class="booking-card" id="bookingCard">
+          <!-- Status Badge -->
+          <div id="bookingStatus"></div>
+
+          <!-- Room Name -->
+          <h1 class="booking-room-name" id="bookingRoomName">Loading…</h1>
+
+          <!-- Meta tags -->
+          <div class="booking-meta" id="bookingMeta"></div>
+
+          <!-- Price -->
+          <div class="booking-price-block" id="bookingPriceBlock">
+            <div class="booking-price" id="bookingPrice"></div>
+            <div class="booking-utilities" id="bookingUtilities"></div>
+          </div>
+
+          <div class="booking-divider"></div>
+
+          <!-- CTA -->
+          <a id="whatsappBtn" href="#" class="btn btn-whatsapp" style="width:100%;font-size:1.05rem;padding:16px;" target="_blank" rel="noopener">
+            <span class="material-icons">chat</span> Book Now via WhatsApp
+          </a>
+          <a href="tel:+6588093036" class="btn btn-outline" style="width:100%;margin-top:12px;padding:14px;">
+            <span class="material-icons">phone</span> +65 8809 3036
+          </a>
+
+          <p class="booking-note">Free viewing available · No commitment required</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER (injected) ── -->
+
+<script src="/js/supabase-config.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/room-detail.js"></script>
+</body>
+</html>

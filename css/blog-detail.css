@@ -1,0 +1,166 @@
+/* =========================================
+   CoHome SG — Blog Detail Page
+   ========================================= */
+
+.blog-detail-hero {
+  margin-top: 70px;
+  height: clamp(260px, 40vw, 460px);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  background-color: var(--primary);
+}
+.blog-detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(26,26,46,0.2) 0%, rgba(26,26,46,0.75) 100%);
+}
+
+.blog-detail-container { padding-top: 40px; padding-bottom: 80px; }
+
+.blog-tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.blog-detail-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.blog-detail-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--light-grey);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.meta-item .material-icons { font-size: 1rem; color: var(--accent); }
+
+/* Two column layout */
+.blog-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Article body typography */
+.blog-detail-body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+.blog-detail-body h2 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin: 36px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--light-grey);
+}
+.blog-detail-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin: 28px 0 12px;
+}
+.blog-detail-body p { margin-bottom: 18px; }
+.blog-detail-body ul, .blog-detail-body ol {
+  margin: 0 0 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.blog-detail-body ul li { list-style: disc; }
+.blog-detail-body ol li { list-style: decimal; }
+.blog-detail-body blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 16px 20px;
+  background: var(--accent-light);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  margin: 24px 0;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.blog-detail-body img {
+  width: 100%;
+  border-radius: var(--border-radius);
+  margin: 24px 0;
+}
+.blog-detail-body a { color: var(--accent); text-decoration: underline; }
+.blog-detail-body strong { color: var(--primary); font-weight: 700; }
+
+/* Sidebar */
+.blog-detail-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px; }
+
+.blog-sidebar-card {
+  background: var(--white);
+  border: 1px solid var(--light-grey);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.blog-cta-card {
+  background: var(--primary);
+  border-color: rgba(200,169,110,0.2);
+  text-align: center;
+}
+.blog-cta-card h4 { color: var(--white); font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px; }
+.blog-cta-card p { color: rgba(255,255,255,0.6); font-size: 0.875rem; }
+
+.blog-sidebar-card h4 { font-family: var(--font-heading); margin-bottom: 16px; font-size: 1rem; }
+
+.sidebar-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--light-grey);
+  font-size: 0.875rem;
+}
+.sidebar-contact-item:last-child { border-bottom: none; }
+.sidebar-contact-item .material-icons { color: var(--accent); font-size: 1.1rem; flex-shrink: 0; }
+.sidebar-contact-item a { color: var(--text-secondary); transition: var(--transition); }
+.sidebar-contact-item a:hover { color: var(--accent); }
+
+/* Related Posts */
+.related-post {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-grey);
+  align-items: center;
+  transition: var(--transition);
+}
+.related-post:last-child { border-bottom: none; padding-bottom: 0; }
+.related-post:hover { transform: translateX(4px); }
+.related-post-img {
+  width: 64px;
+  height: 48px;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.related-post-img img { width: 100%; height: 100%; object-fit: cover; }
+.related-post-title { font-size: 0.825rem; font-weight: 600; color: var(--primary); line-height: 1.3; margin-bottom: 4px; transition: var(--transition); }
+.related-post:hover .related-post-title { color: var(--accent); }
+.related-post-date { font-size: 0.75rem; color: var(--text-muted); }
+
+.page-breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 0.85rem; }
+.page-breadcrumb a { color: var(--accent); }
+.page-breadcrumb span:not(.material-icons) { color: var(--text-muted); }
+.page-breadcrumb .material-icons { font-size: 1rem; color: var(--mid-grey); }
+
+@media (max-width: 900px) {
+  .blog-detail-layout { grid-template-columns: 1fr; }
+  .blog-detail-sidebar { position: static; }
+}
